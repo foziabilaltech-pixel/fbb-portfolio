@@ -5,10 +5,10 @@ export default function About({ onNotify }) {
   const [profileData, setProfileData] = useState({ aboutMe: '' });
 
   useEffect(() => {
-    fetch('https://fbb-portfolio-mxw6.vercel.app/api/profile')
+    fetch('http://localhost:5000/api/profile')
       .then((res) => res.json())
       .then((data) => setProfileData(data))
-      .catch((err) => console.error("Error fetching profile:", err));
+      .catch((err) => console.error( err));
   }, []);
 
   return (

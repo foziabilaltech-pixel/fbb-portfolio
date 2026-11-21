@@ -8,7 +8,7 @@ export default function Hero() {
 
   // Backend se profile data fetch karna
   useEffect(() => {
-    fetch('https://fbb-portfolio-mxw6.vercel.app/api/profile')
+    fetch('http://localhost:5000/api/profile')
       .then(res => res.json())
       .then(data => setProfile(data))
       .catch(err => console.error(err));
@@ -29,7 +29,7 @@ export default function Hero() {
         <div className="grid grid-cols-1 md:grid-cols-[1.2fr_0.8fr] items-center gap-8 md:gap-16 xl:gap-24 max-w-[1300px] mx-auto relative z-10 text-center md:text-left">
           
           {/* Left: Text */}
-          <div className="flex flex-col gap-8  md:order-1 my-8">
+          <div className="flex flex-col gap-5 order-2 md:order-1">
             <div className="text-xl text-accent-primary font-medium opacity-0 animate-fadeInUp" style={{ animationDelay: '0.2s' }}>👋 Hello there!</div>
             <h1 className="text-[2.2rem] sm:text-[2.5rem] md:text-[2.8rem] xl:text-[clamp(3rem,7vw,5.5rem)] leading-[1.1] font-black tracking-tight opacity-0 animate-fadeInUp" style={{ animationDelay: '0.4s' }}>
               I&apos;m <span className="bg-accent-gradient bg-clip-text text-transparent">FBB</span>
@@ -43,15 +43,15 @@ export default function Hero() {
 
             {/* Stats */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-0 opacity-0 animate-fadeInUp" style={{ animationDelay: '1s' }}>
-              <div className="glass rounded-xl p-6 text-center transition-all duration-300 hover:-translate-y-[5px] shadow-lg hover:border-gray-500">
+              <div className="glass-black rounded-xl p-5 text-center transition-all duration-300 hover:-translate-y-[5px] hover:shadow-glow">
                 <span className="block text-[1.5rem] md:text-2xl font-black text-accent-primary mb-2">{profile.projectsCount}</span>
                 <span className="text-[0.9rem] text-text-secondary font-medium">Projects Completed</span>
               </div>
-              <div className="glass rounded-xl p-4 text-center transition-all duration-300 hover:-translate-y-[5px] hover:border-gray-500">
+              <div className="glass-black rounded-xl p-5 text-center transition-all duration-300 hover:-translate-y-[5px] hover:shadow-glow">
                 <span className="block text-[1.5rem] md:text-2xl font-black text-accent-primary mb-2">{profile.experience}</span>
                 <span className="text-[0.9rem] text-text-secondary font-medium">Years Experience</span>
               </div>
-              <div className="glass rounded-xl p-4 text-center transition-all duration-300 hover:-translate-y-[5px]  hover:border-gray-500">
+              <div className="glass-black rounded-xl p-5 text-center transition-all duration-300 hover:-translate-y-[5px] hover:shadow-glow">
                 <span className="block text-[1.5rem] md:text-2xl font-black text-accent-primary mb-2">{profile.responsiveDesign}</span>
                 <span className="text-[0.9rem] text-text-secondary font-medium">Responsive Design</span>
               </div>
@@ -83,13 +83,13 @@ export default function Hero() {
               <img src={profile.image} alt="Profile" className="w-[220px] sm:w-[250px] md:w-[300px] xl:w-[400px] h-[300px] sm:h-[350px] md:h-[400px] xl:h-[500px] object-cover rounded-[20px] border-[3px] border-white/10 shadow-card transition-all duration-500 hover:scale-[1.02] hover:shadow-hover" />
               
               {/* Floating cards */}
-              <div className="hidden md:flex absolute top-[10%] right-[-20%] items-center gap-3 bg-white/5 border border-white/10 backdrop-blur px-4 py-4 rounded-xl text-text-primary font-semibold text-[0.9rem] shadow-card animate-floatCard" style={{ animationDelay: '0s' }}>
+              <div className="hidden md:flex absolute top-[20%] right-[-20%] items-center gap-3 bg-white/5 border border-white/10 backdrop-blur px-2 py-2 rounded-xl text-text-primary font-semibold text-[0.9rem] shadow-xl  animate-floatCard" style={{ animationDelay: '0s' }}>
                 <i className="fas fa-code text-accent-primary text-lg"></i><span>Clean Code</span>
               </div>
-              <div className="hidden md:flex absolute bottom-[30%] left-[-25%] items-center gap-3 bg-white/5 border border-white/10 backdrop-blur px-4 py-4 rounded-xl text-text-primary font-semibold text-[0.9rem] shadow-card animate-floatCard" style={{ animationDelay: '1.5s' }}>
+              <div className="hidden md:flex absolute bottom-[30%] left-[-25%] items-center gap-3 bg-white/5 border border-white/10 backdrop-blur px-2 py-2 rounded-xl text-text-primary font-semibold text-[0.9rem] shadow-card animate-floatCard" style={{ animationDelay: '1.5s' }}>
                 <i className="fas fa-mobile-alt text-accent-primary text-lg"></i><span>Responsive</span>
               </div>
-              <div className="hidden md:flex absolute bottom-[10%] right-[-15%] items-center gap-3 bg-white/5 border border-white/10 backdrop-blur px-4 py-4 rounded-xl text-text-primary font-semibold text-[0.9rem] shadow-card animate-floatCard" style={{ animationDelay: '3s' }}>
+              <div className="hidden md:flex absolute bottom-[10%] right-[-15%] items-center gap-3 bg-white/5 border border-white/10 backdrop-blur px-2 py-2 rounded-xl text-text-primary font-semibold text-[0.9rem] shadow-card animate-floatCard" style={{ animationDelay: '3s' }}>
                 <i className="fas fa-rocket text-accent-primary text-lg"></i><span>Fast Loading</span>
               </div>
             </div>

@@ -1,26 +1,19 @@
 
 {
   "version": 2,
-  "builds": [
+   "builds": [
     {
       "src": "package.json",
       "use": "@vercel/static-build",
       "config": { "distDir": "dist" }
     },
-    {
+      {
       "src": "backend/server.js",
       "use": "@vercel/node"
     }
   ],
-  "rewrites": [
-    {
-      "source": "/api/(.*)",
-      "destination": "/backend/server.js"
-    },
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+  "rewrites": [  "destination", "/index.html"
+    
   ]
 }
 
