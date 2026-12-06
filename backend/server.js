@@ -47,5 +47,8 @@ if (process.env.NODE_ENV !== 'production') {
   const PORT = process.env.PORT || 5000;
   app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
 }
+app.get('/api/admin' , (req, res) => {
+  res.json({ message: 'Admin route is working!' });
+});
 
 module.exports = app;
