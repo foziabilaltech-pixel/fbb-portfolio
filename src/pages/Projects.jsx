@@ -7,7 +7,7 @@ export default function Projects() {
 
   useEffect(() => {
     // Backend se projects fetch karna
-    fetch('http://localhost:5000/api/projects')
+    fetch('https://fbb-portfolio-i1bj.vercel.app/api/projects')
       .then(res => res.json())
       .then(data => {
         // Agar database me projects hain toh unko set karo

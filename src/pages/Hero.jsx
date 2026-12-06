@@ -8,7 +8,7 @@ export default function Hero() {
 
   // Backend se profile data fetch karna
   useEffect(() => {
-    fetch('http://localhost:5000/api/profile')
+    fetch('https://fbb-portfolio-i1bj.vercel.app/api/profile')
       .then(res => res.json())
       .then(data => setProfile(data))
       .catch(err => console.error(err));
