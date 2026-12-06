@@ -13,15 +13,40 @@ export default function Admin() {
   const [profileData, setProfileData] = useState({ image: '', aboutMe: '', description: '', projectsCount: '', experience: '', responsiveDesign: '' });
  
   // Data Fetch
-  const fetchData = () => {
-    fetch('https://fbb-portfolio-i1bj.vercel.app/api/contact').then(res => res.json()).then(data => setMessages(data)).catch(err => console.error(err));
-    fetch('https://fbb-portfolio-i1bj.vercel.app/api/projects').then(res => res.json()).then(data => setProjects(data)).catch(err => console.error(err));
-    fetch('https://fbb-portfolio-i1bj.vercel.app/api/blog').then(res => res.json()).then(data => setBlogs(data)).catch(err => console.error(err));
-    fetch('https://fbb-portfolio-i1bj.vercel.app/api/profile').then(res => res.json()).then(data => setProfileData(data)).catch(err => console.error(err));
-  };
+  const fetchData = async () => {
+  try {
+    // 1. Contact Messages
+    const contactRes = await fetch('https://fbb-portfolio-i1bj.vercel.app/api/contact');
+    if (contactRes.ok) {
+      const contactData = await contactRes.json();
+      setMessages(Array.isArray(contactData) ? contactData : []);
+    }
 
-  useEffect(() => { fetchData(); }, []);
+    // 2. Projects
+    const projectsRes = await fetch('https://fbb-portfolio-i1bj.vercel.app/api/projects');
+    if (projectsRes.ok) {
+      const projectsData = await projectsRes.json();
+      setProjects(Array.isArray(projectsData) ? projectsData : []);
+    }
 
+    // 3. Blogs (Aapke kehne ke mutabiq 'blog')
+    const blogsRes = await fetch('https://fbb-portfolio-i1bj.vercel.app/api/blog');
+    if (blogsRes.ok) {
+      const blogsData = await blogsRes.json();
+      setBlogs(Array.isArray(blogsData) ? blogsData : []);
+    }
+
+    // 4. Profile
+    const profileRes = await fetch('https://fbb-portfolio-i1bj.vercel.app/api/profile');
+    if (profileRes.ok) {
+      const profileData = await profileRes.json();
+      setProfileData(profileData || {}); 
+    }
+
+  } catch (error) {
+    console.error("Data fetch error:", error);
+  }
+};
   // --- UPDATE PROFILE ---
   const handleUpdateProfile = async (e) => {
     e.preventDefault();
