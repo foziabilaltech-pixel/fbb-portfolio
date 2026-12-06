@@ -16,7 +16,7 @@ export default function Admin() {
   const fetchData = () => {
     fetch('https://fbb-portfolio-i1bj.vercel.app/api/contact').then(res => res.json()).then(data => setMessages(data)).catch(err => console.error(err));
     fetch('https://fbb-portfolio-i1bj.vercel.app/api/projects').then(res => res.json()).then(data => setProjects(data)).catch(err => console.error(err));
-    fetch('https://fbb-portfolio-i1bj.vercel.app/api/blogs').then(res => res.json()).then(data => setBlogs(data)).catch(err => console.error(err));
+    fetch('https://fbb-portfolio-i1bj.vercel.app/api/blog').then(res => res.json()).then(data => setBlogs(data)).catch(err => console.error(err));
     fetch('https://fbb-portfolio-i1bj.vercel.app/api/profile').then(res => res.json()).then(data => setProfileData(data)).catch(err => console.error(err));
   };
 
@@ -60,7 +60,7 @@ export default function Admin() {
   const handleAddBlog = async (e) => {
     e.preventDefault();
     try {
-      const res = await fetch('https://fbb-portfolio-i1bj.vercel.app/api/blogs', {
+      const res = await fetch('https://fbb-portfolio-i1bj.vercel.app/api/blog', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(newBlog),
       });
       if (res.ok) {
@@ -73,7 +73,7 @@ export default function Admin() {
 
   const handleDeleteBlog = async (id) => {
     if (!window.confirm("Blog delete karna hai?")) return;
-    try { await fetch(`https://fbb-portfolio-i1bj.vercel.app/api/blogs/${id}`, { method: 'DELETE' }); fetchData(); } catch (error) { console.error(error); }
+    try { await fetch(`https://fbb-portfolio-i1bj.vercel.app/api/blog/${id}`, { method: 'DELETE' }); fetchData(); } catch (error) { console.error(error); }
   };
 
   // --- MESSAGE FUNCTIONS ---
